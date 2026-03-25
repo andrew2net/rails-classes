@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" class="<%= theme_class %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <style><%= css_content %></style>
+</head>
+<body>
+  <div id="app">
+    <div id="sidebar">
+      <div id="sidebar-header">
+        <h1><%= title %></h1>
+        <div id="search-wrapper">
+          <input type="text" id="search-input" placeholder="Search classes... ( / )" autocomplete="off">
+          <button id="search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+      <div id="sidebar-actions">
+        <button id="select-all-btn">Select All</button>
+        <button id="deselect-all-btn">Deselect All</button>
+        <label class="toggle-label"><input type="checkbox" id="show-classes" checked> Classes</label>
+        <label class="toggle-label"><input type="checkbox" id="show-modules" checked> Modules</label>
+      </div>
+      <div id="model-list"></div>
+    </div>
+
+    <div id="toolbar">
+      <div class="legend">
+        <span class="legend-item"><span class="legend-line inherits"></span> inherits</span>
+        <span class="legend-item"><span class="legend-line includes"></span> includes</span>
+        <span class="legend-item"><span class="legend-line extends"></span> extends</span>
+      </div>
+      <div class="spacer"></div>
+      <span class="zoom-info" id="zoom-info">100%</span>
+      <button id="zoom-in-btn" title="Zoom in (+)">+</button>
+      <button id="zoom-out-btn" title="Zoom out (-)">−</button>
+      <button id="fit-btn" title="Fit to screen (F)">Fit</button>
+      <button id="theme-btn" title="Toggle theme">Theme</button>
+      <span class="shortcuts-hint">/ search · Esc deselect · F fit</span>
+    </div>
+
+    <div id="canvas-container">
+      <svg id="diagram-svg"></svg>
+    </div>
+
+    <div id="detail-panel">
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <script>window.__CLASSES_DATA__ = <%= graph_json %>;</script>
+  <script>window.__CLASSES_CONFIG__ = <%= config_json %>;</script>
+  <script><%= d3_js_content %></script>
+  <script><%= app_js_content %></script>
+</body>
+</html>
