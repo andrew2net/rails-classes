@@ -8,8 +8,9 @@ RSpec.describe Rails::Classes::Analyzer do
   let(:fixture_dir) { File.dirname(fixture_path) }
 
   before do
-    # Stub Rails.application and Rails.root without replacing the Rails module
-    rails_app = double("Rails.application", eager_load!: nil)
+    # Stub Rails.application with config.eager_load_paths pointing to fixtures dir
+    rails_config = double("Rails.config", eager_load_paths: [fixture_dir])
+    rails_app = double("Rails.application", eager_load!: nil, config: rails_config)
     rails_root = double("Rails.root", to_s: fixture_dir)
     allow(Rails).to receive(:application).and_return(rails_app)
     allow(Rails).to receive(:root).and_return(rails_root)

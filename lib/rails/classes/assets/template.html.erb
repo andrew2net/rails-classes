@@ -27,9 +27,10 @@
 
     <div id="toolbar">
       <div class="legend">
-        <span class="legend-item"><span class="legend-line inherits"></span> inherits</span>
-        <span class="legend-item"><span class="legend-line includes"></span> includes</span>
-        <span class="legend-item"><span class="legend-line extends"></span> extends</span>
+        <span class="legend-item"><svg class="legend-svg" viewBox="0 0 36 12"><line x1="0" y1="6" x2="24" y2="6" stroke="var(--edge-inherits)" stroke-width="1.5"/><polygon points="24,0 36,6 24,12" fill="var(--bg-primary)" stroke="var(--edge-inherits)" stroke-width="1.5"/></svg> inherits</span>
+        <span class="legend-item"><svg class="legend-svg" viewBox="0 0 36 12"><line x1="0" y1="6" x2="24" y2="6" stroke="var(--edge-includes)" stroke-width="1.5" stroke-dasharray="6 3"/><polyline points="24,0 36,6 24,12" fill="none" stroke="var(--edge-includes)" stroke-width="1.5"/></svg> includes</span>
+        <span class="legend-item"><svg class="legend-svg" viewBox="0 0 36 12"><line x1="0" y1="6" x2="24" y2="6" stroke="var(--edge-extends)" stroke-width="1.5" stroke-dasharray="2 4"/><polyline points="24,0 36,6 24,12" fill="none" stroke="var(--edge-extends)" stroke-width="1.5"/></svg> extends</span>
+        <span class="legend-item"><svg class="legend-svg" viewBox="0 0 36 12"><line x1="0" y1="6" x2="24" y2="6" stroke="var(--edge-depends)" stroke-width="1" stroke-dasharray="4 3"/><polyline points="24,0 36,6 24,12" fill="none" stroke="var(--edge-depends)" stroke-width="1.5"/></svg> depends</span>
       </div>
       <div class="spacer"></div>
       <span class="zoom-info" id="zoom-info">100%</span>

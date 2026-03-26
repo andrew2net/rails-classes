@@ -15,6 +15,7 @@
   --edge-inherits: #4361ee;
   --edge-includes: #2ec4b6;
   --edge-extends: #ff6b6b;
+  --edge-depends: #a0a0a0;
   --shadow: 0 2px 8px rgba(0,0,0,0.1);
   --sidebar-width: 280px;
   --detail-width: 320px;
@@ -38,6 +39,7 @@
   --edge-inherits: #6c83f7;
   --edge-includes: #2ec4b6;
   --edge-extends: #ff6b6b;
+  --edge-depends: #666680;
   --shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
@@ -59,6 +61,7 @@
     --edge-inherits: #6c83f7;
     --edge-includes: #2ec4b6;
     --edge-extends: #ff6b6b;
+    --edge-depends: #666680;
     --shadow: 0 2px 8px rgba(0,0,0,0.3);
   }
 }
@@ -312,15 +315,28 @@ body {
 .node-rect.class-node {
   fill: var(--node-class-bg);
   stroke: var(--node-class-border);
-  rx: 6;
-  ry: 6;
+  rx: 0;
+  ry: 0;
 }
 
 .node-rect.module-node {
   fill: var(--node-module-bg);
   stroke: var(--node-module-border);
-  rx: 14;
-  ry: 14;
+  rx: 0;
+  ry: 0;
+}
+
+.node-divider {
+  stroke: var(--node-module-border);
+  stroke-width: 1;
+}
+
+.node-stereotype {
+  fill: var(--text-secondary);
+  font-size: 9px;
+  font-style: italic;
+  font-family: inherit;
+  text-anchor: middle;
 }
 
 .node-group.highlighted .node-rect {
@@ -357,6 +373,7 @@ body {
 .edge-line.inherits { stroke: var(--edge-inherits); }
 .edge-line.includes { stroke: var(--edge-includes); stroke-dasharray: 6 3; }
 .edge-line.extends { stroke: var(--edge-extends); stroke-dasharray: 2 4; }
+.edge-line.depends { stroke: var(--edge-depends); stroke-dasharray: 4 3; stroke-width: 1; }
 
 .edge-label {
   font-size: 10px;
@@ -470,6 +487,12 @@ body {
   text-decoration: underline;
 }
 
+.relation-list .relation-external {
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
 #detail-close {
   background: none;
   border: none;
@@ -498,28 +521,10 @@ body {
   gap: 4px;
 }
 
-.legend-line {
-  width: 20px;
-  height: 2px;
-  display: inline-block;
-}
-
-.legend-line.inherits { background: var(--edge-inherits); }
-.legend-line.includes {
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--edge-includes) 0, var(--edge-includes) 6px,
-    transparent 6px, transparent 9px
-  );
-  background-color: transparent;
-}
-.legend-line.extends {
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--edge-extends) 0, var(--edge-extends) 2px,
-    transparent 2px, transparent 6px
-  );
-  background-color: transparent;
+.legend-svg {
+  width: 36px;
+  height: 12px;
+  vertical-align: middle;
 }
 
 /* Sidebar group headers */

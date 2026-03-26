@@ -81,9 +81,30 @@ module Rails
       def app_defined?(mod)
         file = source_file(mod)
         return false unless file
-        return false unless defined?(::Rails.root) && ::Rails.root
 
-        file.start_with?(::Rails.root.to_s)
+        app_source_dirs.any? { |dir| file.start_with?(dir) }
+      end
+
+      def app_source_dirs
+        @app_source_dirs ||= begin
+          dirs = collect_source_dirs
+          root = defined?(::Rails.root) && ::Rails.root ? ::Rails.root.to_s : nil
+          dirs = dirs.select { |d| d.start_with?(root) } if root && !@configuration.include_gems
+          dirs.map { |d| d.chomp("/") + "/" }
+        end
+      end
+
+      def collect_source_dirs
+        if defined?(::Rails.autoloaders) && ::Rails.autoloaders.respond_to?(:main)
+          loader = ::Rails.autoloaders.main
+          return loader.dirs.map(&:to_s) if loader.respond_to?(:dirs)
+        end
+
+        if defined?(::Rails.application) && ::Rails.application
+          return ::Rails.application.config.eager_load_paths.map(&:to_s)
+        end
+
+        []
       end
 
       def source_file(mod)
@@ -119,11 +140,13 @@ module Rails
 
       def build_node(mod)
         parts = mod.name.split("::")
+        sc = mod.is_a?(Class) && mod.superclass && mod.superclass != Object ? mod.superclass.name : nil
         Node.new(
           id: mod.name,
           type: mod.is_a?(Class) ? "class" : "module",
           namespace: parts[0..-2],
-          file: relative_path(source_file(mod))
+          file: relative_path(source_file(mod)),
+          superclass_name: sc
         )
       end
 
