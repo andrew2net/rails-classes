@@ -27,6 +27,10 @@ RSpec.describe Rails::Classes::Configuration do
     it "sets theme to :auto" do
       expect(config.theme).to eq(:auto)
     end
+
+    it "sets namespace_group_level to 1" do
+      expect(config.namespace_group_level).to eq(1)
+    end
   end
 
   describe "setters" do
@@ -58,6 +62,11 @@ RSpec.describe Rails::Classes::Configuration do
     it "allows setting theme" do
       config.theme = :dark
       expect(config.theme).to eq(:dark)
+    end
+
+    it "allows setting namespace_group_level" do
+      config.namespace_group_level = 2
+      expect(config.namespace_group_level).to eq(2)
     end
   end
 end

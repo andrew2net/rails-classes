@@ -58,7 +58,10 @@ module Rails
       end
 
       def config_json
-        config = { theme: @configuration.theme.to_s }
+        config = {
+          theme: @configuration.theme.to_s,
+          namespace_group_level: @configuration.namespace_group_level
+        }
         JSON.generate(config).gsub("</", '<\/')
       end
     end

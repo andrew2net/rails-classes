@@ -3,7 +3,8 @@
 module Rails
   module Classes
     class Configuration
-      attr_accessor :output_path, :include_gems, :namespaces, :exclude, :title, :theme
+      attr_accessor :output_path, :include_gems, :namespaces, :exclude, :title, :theme,
+                    :namespace_group_level
 
       def initialize
         @output_path = "docs/classes.html"
@@ -12,6 +13,7 @@ module Rails
         @exclude = []
         @title = "Class Diagram"
         @theme = :auto
+        @namespace_group_level = 1
       end
     end
   end
